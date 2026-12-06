@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { getSession } from "@/lib/auth";
+import { getSession, getStaffSession } from "@/lib/auth";
 import { PAGE_SIZE, filtersToQuery, hasActiveFilters, parseMemberFilters } from "@/lib/members/filters";
 import { type MemberListRow, getFilterOptions, listMembers } from "@/lib/members/queries";
 import { localized } from "@/lib/localized";
@@ -40,6 +40,7 @@ export default async function MembersPage({ params, searchParams }: PageProps<"/
   const { locale: raw } = await params;
   const locale = raw as Locale;
   setRequestLocale(locale);
+  if (!(await getStaffSession())) return null;
   const filters = parseMemberFilters(await searchParams);
   const [t, tf, session, options, result] = await Promise.all([
     getTranslations({ locale, namespace: "members" }),

@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { getSession } from "@/lib/auth";
+import { getSession, getStaffSession } from "@/lib/auth";
 import { localized } from "@/lib/localized";
 import { getMember, getMemberHistory, getPhotoUrl } from "@/lib/members/queries";
 
@@ -16,7 +16,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/members/[id]">) {
   const { id } = await params;
-  const member = UUID.test(id) ? await getMember(id) : null;
+  const member = UUID.test(id) && (await getStaffSession()) ? await getMember(id) : null;
   return { title: member?.full_name_en ?? "—" };
 }
 
@@ -30,6 +30,7 @@ export default async function MemberProfilePage({
   const merged = sp.merged === "1";
   const locale = raw as Locale;
   setRequestLocale(locale);
+  if (!(await getStaffSession())) return null;
   if (!UUID.test(id)) notFound();
 
   const [member, session] = await Promise.all([getMember(id), getSession()]);

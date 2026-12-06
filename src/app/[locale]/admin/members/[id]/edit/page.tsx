@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { getSession } from "@/lib/auth";
+import { getSession, getStaffSession } from "@/lib/auth";
 import { localized } from "@/lib/localized";
 import { getFilterOptions, getMember } from "@/lib/members/queries";
 
@@ -33,6 +33,7 @@ export default async function EditMemberPage({
   const { locale: raw, id } = await params;
   const locale = raw as Locale;
   setRequestLocale(locale);
+  if (!(await getStaffSession())) return null;
   if (!UUID.test(id)) notFound();
   const sp = await searchParams;
 

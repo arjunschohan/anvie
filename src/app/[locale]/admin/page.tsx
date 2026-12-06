@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { getStaffSession } from "@/lib/auth";
 import { getDashboardCounts } from "@/lib/members/queries";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin">) {
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/admin">)
 export default async function DashboardPage({ params }: PageProps<"/[locale]/admin">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
+  if (!(await getStaffSession())) return null;
   const t = await getTranslations({ locale: locale as Locale, namespace: "admin.dashboard" });
   const c = await getDashboardCounts();
   const nf = new Intl.NumberFormat(locale === "hi" ? "hi-IN" : "en-IN");

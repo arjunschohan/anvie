@@ -4,6 +4,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { getStaffSession } from "@/lib/auth";
 import { localized } from "@/lib/localized";
 import { listOpenDuplicates } from "@/lib/members/queries";
 
@@ -20,6 +21,7 @@ export default async function DuplicatesPage({
   const { locale: raw } = await params;
   const locale = raw as Locale;
   setRequestLocale(locale);
+  if (!(await getStaffSession())) return null;
   const decided = (await searchParams).decided === "1";
   const [t, pairs] = await Promise.all([
     getTranslations({ locale, namespace: "duplicates" }),

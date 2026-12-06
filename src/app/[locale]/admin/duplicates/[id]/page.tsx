@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { getStaffSession } from "@/lib/auth";
 import { localized } from "@/lib/localized";
 import { MERGE_FIELDS, type MergeField } from "@/lib/members/merge";
 import { type MemberDetail, getCandidate, getMember, getPhotoUrl } from "@/lib/members/queries";
@@ -47,6 +48,7 @@ export default async function ComparePage({
   const { locale: raw, id } = await params;
   const locale = raw as Locale;
   setRequestLocale(locale);
+  if (!(await getStaffSession())) return null;
   if (!UUID.test(id)) notFound();
   const sp = await searchParams;
   const error = ERRORS.find((e) => e === sp.error);

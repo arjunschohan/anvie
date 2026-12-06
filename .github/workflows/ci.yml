@@ -36,9 +36,13 @@ jobs:
       - run: pnpm test:e2e
 
   db:
-    name: Database migrations + RLS tests
+    name: Database (RLS tests), import test, admin e2e
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env:
+      APP_ENV: development
+      MESSAGING_ENABLED: "false"
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -47,7 +51,23 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Only the services the tests need.
-      - run: pnpm exec supabase start -x studio,imgproxy,logflare,vector,edge-runtime,realtime,storage-api,mailpit,postgres-meta
+      # Only the services the tests need (storage is needed for member photos).
+      - run: pnpm exec supabase start -x studio,imgproxy,logflare,vector,edge-runtime,realtime,mailpit,postgres-meta
       - run: pnpm exec supabase db lint --fail-on error
       - run: pnpm test:db
+      - run: pnpm test:import
+      # Local, throwaway keys of the CI database (not secrets).
+      - name: Point the app at the local database
+        run: |
+          eval "$(pnpm exec supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|SECRET_KEY)=')"
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
+          } >> "$GITHUB_ENV"
+      - run: pnpm db:reset
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          E2E_SUPABASE: "1"

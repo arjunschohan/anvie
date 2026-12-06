@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
-import { getSession } from "@/lib/auth";
+import { getSession, getStaffSession } from "@/lib/auth";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/exports">) {
   const { locale } = await params;
@@ -14,6 +14,7 @@ export default async function ExportsPage({ params }: PageProps<"/[locale]/admin
   const { locale: raw } = await params;
   const locale = raw as Locale;
   setRequestLocale(locale);
+  if (!(await getStaffSession())) return null;
   const [t, session] = await Promise.all([getTranslations({ locale, namespace: "exports" }), getSession()]);
 
   return (

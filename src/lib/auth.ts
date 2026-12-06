@@ -47,3 +47,14 @@ export function safeNextPath(next: unknown, fallback: string): string {
   if (!next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return fallback;
   return next;
 }
+
+/**
+ * For admin pages. Next.js renders a page at the same time as its layout, so
+ * a page must not rely on the layout's login check: call this first and
+ * render nothing when it returns null (the layout then shows the login
+ * redirect or "No access").
+ */
+export async function getStaffSession(): Promise<SessionInfo | null> {
+  const session = await getSession();
+  return session?.isStaff ? session : null;
+}
