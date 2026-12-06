@@ -21,11 +21,14 @@
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
     "icons": "node scripts/generate-icons.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
-    "admin:add": "tsx scripts/admin-add.ts"
+    "admin:add": "tsx scripts/admin-add.ts",
+    "import:excel": "tsx scripts/import-excel.ts",
+    "test:import": "tsx scripts/test-import.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "adm-zip": "^0.5.18",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "exceljs": "^4.4.0",
@@ -44,6 +47,7 @@
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/adm-zip": "^0.5.8",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
