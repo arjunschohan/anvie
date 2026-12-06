@@ -58,20 +58,24 @@ uses fake data only.
 
 ## Commands
 
-| What                            | Command                                               |
-| ------------------------------- | ----------------------------------------------------- |
-| Install                         | `pnpm install`                                        |
-| Dev server                      | `pnpm dev` → http://localhost:3000                    |
-| Lint / types / unit tests (all) | `pnpm check`                                          |
-| Unit tests                      | `pnpm test`                                           |
-| E2E (needs `pnpm build` first)  | `pnpm test:e2e`                                       |
-| Format                          | `pnpm format`                                         |
-| Start local Supabase            | `pnpm db:start` (Studio: http://127.0.0.1:54323)      |
-| Re-apply migrations + seed      | `pnpm db:reset`                                       |
-| DB / RLS tests                  | `pnpm test:db`                                        |
-| New migration                   | `pnpm exec supabase migration new <name> < /dev/null` |
-| DB types for TS                 | `pnpm db:types`                                       |
-| Regenerate app icons            | `pnpm icons`                                          |
+| What                            | Command                                                       |
+| ------------------------------- | ------------------------------------------------------------- |
+| Install                         | `pnpm install`                                                |
+| Dev server                      | `pnpm dev` → http://localhost:3000                            |
+| Lint / types / unit tests (all) | `pnpm check`                                                  |
+| Unit tests                      | `pnpm test`                                                   |
+| E2E (needs `pnpm build` first)  | `pnpm test:e2e`                                               |
+| Format                          | `pnpm format`                                                 |
+| Start local Supabase            | `pnpm db:start` (Studio: http://127.0.0.1:54323)              |
+| Re-apply migrations + seed      | `pnpm db:reset`                                               |
+| DB / RLS tests                  | `pnpm test:db`                                                |
+| New migration                   | `pnpm exec supabase migration new <name> < /dev/null`         |
+| DB types for TS                 | `pnpm db:types`                                               |
+| Import the workbook             | `pnpm import:excel <file.xlsx> [--photos <zip>] [--dry-run]`  |
+| Import integration test         | `pnpm test:import` (local DB)                                 |
+| Admin e2e (local DB + build)    | `pnpm db:reset && pnpm build && E2E_SUPABASE=1 pnpm test:e2e` |
+| Give someone a committee login  | `pnpm admin:add <email> <super_admin\|committee\|volunteer>`  |
+| Regenerate app icons            | `pnpm icons`                                                  |
 
 Gotchas:
 
@@ -82,6 +86,14 @@ Gotchas:
 - The shadcn CLI registry (`ui.shadcn.com`) may be unreachable from agent
   sandboxes; add components by hand following the shadcn source.
 - `AGENTS.md` is written by Next.js itself (`next dev` re-adds it) — leave it.
+- Next.js renders a page at the same time as its layout: every admin page
+  starts with `if (!(await getStaffSession())) return null;` before any query.
+- React 19 resets a `<form action>` after submit; forms with validation errors
+  return the typed values and re-mount (see the member edit form).
+- In Playwright, `getByText(...)` also matches the hidden mobile/desktop copy:
+  add `.filter({ visible: true })`.
+- Dev logins (local only, password `rrs-dev-pass-2026`): superadmin@,
+  committee@, volunteer@, member@example.test.
 
 ## Folder conventions
 
@@ -94,7 +106,9 @@ src/i18n/                next-intl routing/request/navigation — import Link,
                          redirect, useRouter from "@/i18n/navigation", not next/*
 src/lib/                 pure logic (env, phone, search, messaging guard, supabase clients)
 messages/en.json, hi.json   every user-facing string, both languages, same keys
-scripts/                 CLI scripts (import, icons, seed)
+scripts/                 CLI scripts (import-excel, admin-add, make-fake-workbook, icons)
+src/lib/import/          pure import parsing + workbook reader (header aliases)
+src/lib/members/         member queries, filters, edit schema, merge helpers
 supabase/migrations/     SQL migrations (never edit one that is already merged)
 supabase/tests/database/ pgTAP tests (RLS proofs go here)
 tests/e2e/               Playwright
@@ -136,5 +150,9 @@ docs/                    setup and how-to docs for volunteers
 
 ## Current phase
 
-Phase 0 (setup) — done: CI green on GitHub, site live on Vercel (`rrs-bengaluru`).
-Awaiting owner confirmation before Phase 1.
+Phase 0 (setup) — done.
+Phase 1 (register: schema + RLS, admin login, import, list/search/filters,
+profile, edit with audit, duplicate resolver, Register of Members export) —
+built and tested on fake data; awaiting the owner's demo and confirmation
+before Phase 2. Still needs, on the live project: Vercel env vars (setup A7),
+`supabase db push`, first Super Admin, and the real import.

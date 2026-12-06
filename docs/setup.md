@@ -116,6 +116,23 @@ pnpm exec supabase link --project-ref <ref>    # <ref> is the "abcd1234" part of
 pnpm exec supabase db push                     # applies supabase/migrations to the cloud database
 ```
 
+### A7. Connect the live site to the database (Phase 1)
+
+Vercel → project `rrs-bengaluru` → Settings → Environment Variables, for
+**Production**:
+
+| Name                                   | Value                                                     |
+| -------------------------------------- | --------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Supabase → Project Settings → API → Project URL           |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys → Publishable key  |
+| `SUPABASE_SECRET_KEY`                  | Supabase → Project Settings → API Keys → Secret key       |
+| `APP_ENV`                              | `production` (removes the "Test site" banner)             |
+| `MESSAGING_ENABLED`                    | `false` (stays off until messaging is built and approved) |
+
+Then redeploy (Deployments → … → Redeploy). Create the first Super Admin
+with `pnpm admin:add` (see [add-admin.md](add-admin.md)), then run the
+import (see [import.md](import.md)).
+
 ---
 
 ## Part B — A computer for working on the code
@@ -147,12 +164,18 @@ pnpm dev             # http://localhost:3000
 
 The local database's admin screen (Studio) is at http://127.0.0.1:54323.
 
+Sign in at http://localhost:3000/en/login with a test login (password
+`rrs-dev-pass-2026`): `superadmin@example.test`, `committee@example.test`,
+`volunteer@example.test`, or `member@example.test` (no role: sees nothing).
+Fake members come from `supabase/seed.sql`; `pnpm db:reset` restores them.
+
 ### Before every commit
 
 ```bash
 pnpm check           # lint + type check + unit tests
 pnpm test:db         # database / privacy (RLS) tests
-pnpm build && pnpm test:e2e   # browser tests at phone width
+pnpm test:import     # Excel import against the local database
+pnpm db:reset && pnpm build && E2E_SUPABASE=1 pnpm test:e2e   # browser tests, incl. admin flows
 ```
 
 GitHub runs the same checks automatically on every push (see the **Actions** tab).
