@@ -166,3 +166,29 @@ export async function getDashboardCounts() {
   ]);
   return { total, active, lifetime, prospect, unverified, claimed, duplicates, businesses };
 }
+
+export async function listOpenDuplicates() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("duplicate_candidates")
+    .select(
+      `id, reason, confidence, created_at,
+       a:members!member_a_id(id, full_name_en, full_name_hi, rrs_numbers, father_or_husband_name_en),
+       b:members!member_b_id(id, full_name_en, full_name_hi, rrs_numbers, father_or_husband_name_en)`,
+    )
+    .eq("status", "open")
+    .order("confidence", { ascending: false, nullsFirst: false })
+    .limit(200);
+  if (error) throw new Error(`duplicates: ${error.message}`);
+  return data ?? [];
+}
+
+export async function getCandidate(id: string) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("duplicate_candidates")
+    .select("id, member_a_id, member_b_id, status, reason, confidence, decision_note")
+    .eq("id", id)
+    .maybeSingle();
+  return data;
+}

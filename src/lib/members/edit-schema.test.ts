@@ -48,7 +48,8 @@ describe("memberEditSchema", () => {
 
 describe("changedColumns", () => {
   it("returns only what changed", () => {
-    const { consent_note: _, ...next } = memberEditSchema.parse(base);
+    const { consent_note, ...next } = memberEditSchema.parse(base);
+    expect(consent_note).toBeNull();
     const current = { ...next, rrs_numbers: ["201", "414"], membership_status: "lapsed" };
     expect(changedColumns(current, next)).toEqual({ membership_status: "active" });
   });

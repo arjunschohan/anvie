@@ -332,7 +332,16 @@
     "alreadyDecided": "This pair was already decided.",
     "back": "Back to the list",
     "differs": "Values differ",
-    "both": "Both kept"
+    "both": "Both kept",
+    "mergedNotice": "Merged. This is the record that stayed.",
+    "decided": "Marked as different people.",
+    "photoKept": "Both photos are kept.",
+    "listsKept": "RRS numbers, source entries and phone numbers from both records are kept.",
+    "choose": "Use this value",
+    "pair": "Pair {n}",
+    "flaggedOn": "Flagged {when}",
+    "adminOrVolunteer": "Committee and Data Volunteers can decide duplicates.",
+    "openRecord": "Open record"
   },
   "exports": {
     "title": "Exports",
