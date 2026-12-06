@@ -20,7 +20,8 @@
     "db:new": "supabase migration new",
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
     "icons": "node scripts/generate-icons.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "admin:add": "tsx scripts/admin-add.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
