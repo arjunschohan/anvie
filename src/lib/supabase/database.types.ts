@@ -581,7 +581,15 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "enable_standard_triggers":
+            "audit_actor_emails":
+{ Args: { "p_ids": (string)[] }; Returns: {
+              "email": string,"user_id": string
+            }[]
+                           },
+"consonants_of":
+{ Args: { "k": string }; Returns: string
+                           },
+"enable_standard_triggers":
 { Args: { "tbl": unknown }; Returns: undefined
                            },
 "has_any_role":

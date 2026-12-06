@@ -1,6 +1,6 @@
 -- Spelling-tolerant search (Phase 1 acceptance: "Bhawar" finds "Bhanwar").
 begin;
-select plan(12);
+select plan(15);
 
 select is(public.name_key('Bhawar'), public.name_key('Bhanwar'), 'key: Bhawar = Bhanwar');
 select is(public.name_key('Chohan'), public.name_key('Chouhan'), 'key: Chohan = Chouhan');
@@ -36,6 +36,19 @@ select ok(
               join public.members m on m.id = s.member_id
               where m.gotra_id is distinct from (select id from public.gotras where name_en = 'Bhati')),
   'gotra filter returns only that gotra');
+
+select is_empty(
+  $$ select 1 from public.search_members('Bhawar') s join public.members m on m.id = s.member_id
+     where m.full_name_en like '%Parmar%' $$,
+  'Bhawar does not match unrelated words (Pindwara)');
+select isnt_empty(
+  $$ select 1 from public.search_members('Chuhan') s join public.members m on m.id = s.member_id
+     where m.full_name_en like '%Chouhan%' $$,
+  'Chuhan finds Chouhan (same consonants)');
+select isnt_empty(
+  $$ select 1 from public.search_members('Pushpender') s join public.members m on m.id = s.member_id
+     where m.full_name_en like 'Pushpendra%' $$,
+  'Pushpender finds Pushpendra');
 
 reset role;
 select * from finish();

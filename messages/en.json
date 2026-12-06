@@ -254,7 +254,18 @@
       "DELETE": "Removed",
       "MERGE": "Merged a duplicate into this record"
     },
-    "showingLatest": "Showing the latest {count} changes."
+    "showingLatest": "Showing the latest {count} changes.",
+    "details": "Details",
+    "photoAlt": "Photo of {name}",
+    "fieldChange": "{field}: {from} → {to}",
+    "tableNames": {
+      "members": "Member",
+      "member_contacts": "Contact",
+      "addresses": "Address",
+      "member_notes": "Note",
+      "consents": "Consent",
+      "business_owners": "Firm link"
+    }
   },
   "edit": {
     "title": "Edit member",
@@ -267,7 +278,32 @@
     "invalid": "Please check this value.",
     "rrsHelp": "Separate several numbers with commas.",
     "primaryHelp": "Must be one of the RRS numbers above.",
-    "auditNote": "Every change is recorded with your name."
+    "auditNote": "Every change is recorded with your name.",
+    "consentNote": "How was consent obtained?",
+    "consentNoteHelp": "Required for offline consent: who asked, when, and how (e.g. \"Signed form at AGM, 12 Jan 2027, collected by Mahendra ji\").",
+    "consentNeedsNote": "Please write how consent was obtained.",
+    "adminOnly": "Only Committee members can change this.",
+    "phones": "Phone numbers",
+    "addPhone": "Add phone",
+    "newPhone": "New phone number",
+    "phoneType": "Type",
+    "makePrimary": "Make main number",
+    "remove": "Remove",
+    "removeConfirm": "Remove this number?",
+    "phoneInvalid": "This does not look like an Indian phone number.",
+    "phoneExists": "This number is already on the record.",
+    "phoneAdded": "Number added.",
+    "phoneRemoved": "Number removed.",
+    "contactTypes": {
+      "mobile": "Mobile",
+      "whatsapp": "WhatsApp",
+      "landline": "Landline",
+      "email": "Email"
+    },
+    "forbidden": "You don't have permission to do this.",
+    "sectionIdentity": "Name and family",
+    "sectionMembership": "Membership",
+    "sectionOrigin": "Origin and work"
   },
   "duplicates": {
     "title": "Possible duplicates",

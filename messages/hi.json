@@ -254,7 +254,18 @@
       "DELETE": "हटाया गया",
       "MERGE": "दोहरी प्रविष्टि इसमें मिलाई गई"
     },
-    "showingLatest": "सबसे नए {count} बदलाव दिखाए जा रहे हैं।"
+    "showingLatest": "सबसे नए {count} बदलाव दिखाए जा रहे हैं।",
+    "details": "विवरण",
+    "photoAlt": "{name} की फ़ोटो",
+    "fieldChange": "{field}: {from} → {to}",
+    "tableNames": {
+      "members": "सदस्य",
+      "member_contacts": "संपर्क",
+      "addresses": "पता",
+      "member_notes": "नोट",
+      "consents": "सहमति",
+      "business_owners": "फ़र्म लिंक"
+    }
   },
   "edit": {
     "title": "सदस्य की जानकारी बदलें",
@@ -267,7 +278,32 @@
     "invalid": "कृपया यह जानकारी जाँचें।",
     "rrsHelp": "एक से ज़्यादा नंबर हों तो कॉमा (,) से अलग करें।",
     "primaryHelp": "ऊपर दिए आर.आर.एस. नंबरों में से एक होना चाहिए।",
-    "auditNote": "हर बदलाव आपके नाम के साथ दर्ज होता है।"
+    "auditNote": "हर बदलाव आपके नाम के साथ दर्ज होता है।",
+    "consentNote": "सहमति कैसे ली गई?",
+    "consentNoteHelp": "ऑफ़लाइन सहमति के लिए ज़रूरी: किसने, कब और कैसे ली (जैसे \"AGM में फ़ॉर्म पर हस्ताक्षर, 12 जनवरी 2027, महेंद्र जी द्वारा\")।",
+    "consentNeedsNote": "कृपया लिखें कि सहमति कैसे ली गई।",
+    "adminOnly": "इसे केवल कमेटी सदस्य बदल सकते हैं।",
+    "phones": "फ़ोन नंबर",
+    "addPhone": "फ़ोन जोड़ें",
+    "newPhone": "नया फ़ोन नंबर",
+    "phoneType": "प्रकार",
+    "makePrimary": "मुख्य नंबर बनाएँ",
+    "remove": "हटाएँ",
+    "removeConfirm": "यह नंबर हटाएँ?",
+    "phoneInvalid": "यह भारतीय फ़ोन नंबर नहीं लगता।",
+    "phoneExists": "यह नंबर पहले से रिकॉर्ड में है।",
+    "phoneAdded": "नंबर जोड़ा गया।",
+    "phoneRemoved": "नंबर हटाया गया।",
+    "contactTypes": {
+      "mobile": "मोबाइल",
+      "whatsapp": "व्हाट्सऐप",
+      "landline": "लैंडलाइन",
+      "email": "ईमेल"
+    },
+    "forbidden": "आपको यह करने की अनुमति नहीं है।",
+    "sectionIdentity": "नाम और परिवार",
+    "sectionMembership": "सदस्यता",
+    "sectionOrigin": "मूल स्थान और काम"
   },
   "duplicates": {
     "title": "संभावित दोहरी प्रविष्टियाँ",
