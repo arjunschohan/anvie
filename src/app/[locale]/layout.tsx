@@ -58,7 +58,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>
           <EnvBanner />
           <SiteHeader />
-          <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+          <main id="main" className="flex w-full flex-1 flex-col">
             {children}
           </main>
           <SiteFooter />

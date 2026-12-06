@@ -17,7 +17,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-6">
       <section className="space-y-3">
         <h1 className="text-2xl leading-snug font-bold sm:text-3xl">{t("home.heroTitle")}</h1>
         <p className="text-muted-foreground text-lg">{t("home.heroBody")}</p>
