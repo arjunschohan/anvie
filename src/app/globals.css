@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * RRS palette — warm and clan-neutral (no saffron/red/clan colours, no
+ * religious imagery). Change colours here only; components use the tokens.
+ * Contrast of foreground-on-background pairs is at least 4.5:1 (WCAG AA).
+ */
+:root {
+  --radius: 0.625rem;
+  --background: #fbf8f3; /* warm paper */
+  --foreground: #2b2622; /* warm charcoal */
+  --card: #ffffff;
+  --card-foreground: #2b2622;
+  --popover: #ffffff;
+  --popover-foreground: #2b2622;
+  --primary: #7a4b2a; /* sandstone brown */
+  --primary-foreground: #fffaf4;
+  --secondary: #efe7dc;
+  --secondary-foreground: #3b2f26;
+  --muted: #f1ece4;
+  --muted-foreground: #5f554c;
+  --accent: #e6f0ec; /* soft sage */
+  --accent-foreground: #1f4a3d;
+  --destructive: #b42318;
+  --border: #e3d9cc;
+  --input: #d8ccbd;
+  --ring: #7a4b2a;
+  --notice: #fff4d6;
+  --notice-foreground: #5c4300;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  /* Devanagari needs a little more line height to stay readable. */
+  html[lang="hi"] body {
+    line-height: 1.7;
+  }
+}

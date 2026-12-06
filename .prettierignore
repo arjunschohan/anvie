@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.next
+node_modules
+supabase/.temp
+data/private
+docs/SPEC.md
+AGENTS.md
+src/lib/supabase/database.types.ts

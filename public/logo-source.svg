@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- PLACEHOLDER monogram. Replace with the official RRS logo. -->
+  <circle cx="32" cy="32" r="31" fill="#7a4b2a"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#fffaf4" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1" fill="#fffaf4">RRS</text>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "RRS Bengaluru — Community Portal",
+    "description": "Official register of members and community directory of Rajasthan Rajput Sangh (Regd.), Bengaluru."
+  },
+  "common": {
+    "societyName": "Rajasthan Rajput Sangh (Regd.), Bengaluru",
+    "societyShort": "RRS Bengaluru",
+    "logoAlt": "RRS logo",
+    "skipToContent": "Skip to main content",
+    "testBanner": "Test site — information here is not real."
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "हिंदी",
+    "switchToLang": "Hindi"
+  },
+  "home": {
+    "heroTitle": "Welcome to the RRS Community Portal",
+    "heroBody": "The official register of members and community directory of Rajasthan Rajput Sangh, Bengaluru.",
+    "comingSoonTitle": "Coming soon",
+    "featureDirectory": "Member directory — find members by name, native village, gotra or area",
+    "featureBusiness": "Business directory — members' firms by category and market",
+    "featureMembership": "Membership — fees, events and notices",
+    "joinNote": "To join, or to correct your details, please contact the Sangh office for now."
+  },
+  "about": {
+    "title": "About the Sangh",
+    "body": "Rajasthan Rajput Sangh, Bengaluru is a registered society of Rajput families from the Jalore, Sirohi, Balotra and Pali region of Rajasthan who have made Bengaluru their home.",
+    "regLabel": "Registration",
+    "regValue": "Karnataka Societies Registration Act, Reg. No. DRB4/SOR/172/2018-19"
+  },
+  "contact": {
+    "title": "Office",
+    "address": "#42, 3rd Floor, SDM Lane, Sultanpet Cross, Bengaluru 560053"
+  },
+  "footer": {
+    "copyright": "© {year} Rajasthan Rajput Sangh (Regd.), Bengaluru",
+    "privacy": "Your information is kept private and used only for the Sangh's work."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist.",
+    "back": "Go to the home page"
+  }
+}
