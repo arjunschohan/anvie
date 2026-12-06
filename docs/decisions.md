@@ -15,6 +15,15 @@ Newest at the bottom. Where this differs from `docs/SPEC.md`, this file wins.
 | 7   | `APP_ENV` + `MESSAGING_ENABLED` guard all outgoing messages; non-production sites show a "Test site" banner. | Rule 7: no messages to real members from dev/staging.                                                             |
 | 8   | Sentry not wired yet — will be added in Phase 1 when there is server logic worth tracking.                   | Keeps Phase 0 minimal; the `SENTRY_DSN` variable is reserved in `.env.example`.                                   |
 
+## 2026-12-06 — Vercel hosting set up
+
+- Vercel account: the society's (sign-in with the RRS Gmail), Hobby (free) plan, team "RRS".
+- Vercel project: `rrs-bengaluru`, building this repository; production site at `https://rrs-bengaluru.vercel.app` (check the exact address in Vercel → Project → Domains).
+- **Temporary:** Vercel's GitHub login is Arjun's personal `arjunschohan`, because the code still lives in that account. Vercel can only use its GitHub app on a personal account when it is logged in as that same account. When the code moves to the RRS GitHub account (`rajasthanrajputsangh`), switch Vercel's GitHub login back to it (Vercel → Settings → Authentication).
+- GitHub `rajasthanrajputsangh` is a collaborator on `arjunschohan/anvie`.
+- No environment variables set yet: the site runs as a "Test site" with messaging blocked. Supabase values are added in Phase 1 (do **not** use Vercel's built-in "Add Supabase" button; create Supabase directly so the society owns it, in Mumbai).
+- To do soon: turn on two-factor authentication in Vercel and GitHub.
+
 ## Open (waiting on the owner)
 
 - Imported members with an RRS number default to `active`? (Recommended: yes, plus `unverified`.)

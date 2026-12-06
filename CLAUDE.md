@@ -130,10 +130,11 @@ docs/                    setup and how-to docs for volunteers
 - Fonts via `next/font/google` (self-hosted at build): Inter + Noto Sans Devanagari.
 - Language: URL prefix always (`/en`, `/hi`); `/` picks from the saved cookie
   or the browser language.
-- No custom domain yet → `*.vercel.app` until the society buys one.
+- No custom domain yet → `rrs-bengaluru.vercel.app` until the society buys one.
 - Logo is a placeholder monogram (`src/components/logo.tsx`,
   `public/logo-source.svg`) until the official logo is provided.
 
 ## Current phase
 
-Phase 0 (setup) — done, awaiting owner confirmation before Phase 1.
+Phase 0 (setup) — done: CI green on GitHub, site live on Vercel (`rrs-bengaluru`).
+Awaiting owner confirmation before Phase 1.
