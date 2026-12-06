@@ -29,9 +29,11 @@ export default async function ExportsPage({ params }: PageProps<"/[locale]/admin
         </CardHeader>
         <CardContent>
           {session?.isAdmin ? (
-            // A plain link: the browser downloads the file. Not prefetched.
+            // A plain link so the browser downloads the file (a route handler, not a page).
+            // eslint-disable-next-line @next/next/no-html-link-for-pages
             <a
               href="/api/exports/register"
+              download
               className="bg-primary text-primary-foreground inline-flex min-h-11 items-center rounded-md px-4 text-sm font-medium"
             >
               {t("download")}
