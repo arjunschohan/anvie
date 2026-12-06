@@ -20,8 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/admin/me
   return { title: member?.full_name_en ?? "—" };
 }
 
-export default async function MemberProfilePage({ params }: PageProps<"/[locale]/admin/members/[id]">) {
+export default async function MemberProfilePage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/admin/members/[id]">) {
   const { locale: raw, id } = await params;
+  const saved = (await searchParams).saved === "1";
   const locale = raw as Locale;
   setRequestLocale(locale);
   if (!UUID.test(id)) notFound();
@@ -33,10 +37,11 @@ export default async function MemberProfilePage({ params }: PageProps<"/[locale]
     session?.isSuperAdmin ? getMemberHistory(id) : Promise.resolve([]),
   ]);
 
-  const [t, tf, tm] = await Promise.all([
+  const [t, tf, tm, tEdit] = await Promise.all([
     getTranslations({ locale, namespace: "profile" }),
     getTranslations({ locale, namespace: "member.fields" }),
     getTranslations({ locale, namespace: "member" }),
+    getTranslations({ locale, namespace: "edit" }),
   ]);
   const dash = tm("notSet");
   const date = (d: string | null) =>
@@ -64,6 +69,12 @@ export default async function MemberProfilePage({ params }: PageProps<"/[locale]
       >
         ← {t("back")}
       </Link>
+
+      {saved ? (
+        <Alert role="status">
+          <AlertDescription>{tEdit("saved")}</AlertDescription>
+        </Alert>
+      ) : null}
 
       {member.merged_into_id ? (
         <Alert>
